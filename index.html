@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>할 일</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="title">할 일</h1>
+
+    <form class="add-form" id="addForm">
+      <input type="text" id="input" placeholder="할 일을 입력하세요" maxlength="200" autocomplete="off" />
+      <button type="submit" class="btn-add">추가</button>
+    </form>
+
+    <div class="tabs">
+      <button type="button" class="tab is-active" data-filter="all">전체</button>
+      <button type="button" class="tab" data-filter="todo">할 일</button>
+      <button type="button" class="tab" data-filter="done">완료</button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+
+    <p class="footer">브라우저에만 저장됩니다</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
