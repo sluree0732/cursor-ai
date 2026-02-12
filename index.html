@@ -10,9 +10,36 @@
   <div class="wrap">
     <h1 class="title">할 일</h1>
 
+    <section class="calendar-wrap" aria-label="날짜 선택">
+      <div class="cal-head">
+        <button type="button" class="cal-btn" id="calPrev" aria-label="이전 달">‹</button>
+        <span class="cal-month" id="calMonth">2025년 1월</span>
+        <button type="button" class="cal-btn" id="calNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-weekdays">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-days" id="calDays"></div>
+      <p class="cal-selected">선택: <strong id="selectedDateLabel">—</strong></p>
+    </section>
+
     <form class="add-form" id="addForm">
-      <input type="text" id="input" placeholder="할 일을 입력하세요" maxlength="200" autocomplete="off" />
-      <button type="submit" class="btn-add">추가</button>
+      <div class="add-row add-row-time">
+        <label class="add-label">일정 시간</label>
+        <div class="time-inputs">
+          <select id="inputAmPm" class="time-am-pm" aria-label="오전/오후">
+            <option value="am">오전</option>
+            <option value="pm">오후</option>
+          </select>
+          <input type="number" id="inputHour" class="time-input" placeholder="시" min="1" max="12" />
+          <span class="time-sep">:</span>
+          <input type="number" id="inputMinute" class="time-input" placeholder="분" min="0" max="59" />
+        </div>
+      </div>
+      <div class="add-row">
+        <input type="text" id="input" placeholder="할 일을 입력하세요" maxlength="200" autocomplete="off" />
+        <button type="submit" class="btn-add">추가</button>
+      </div>
     </form>
 
     <div class="tabs">
@@ -21,7 +48,10 @@
       <button type="button" class="tab" data-filter="done">완료</button>
     </div>
 
-    <ul class="list" id="list"></ul>
+    <div class="list-section">
+      <div class="day-title" id="dayTitle">선택한 날짜 일정</div>
+      <ul class="list" id="list"></ul>
+    </div>
 
     <p class="footer">브라우저에만 저장됩니다</p>
   </div>
